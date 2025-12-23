@@ -1,0 +1,162 @@
+<html>
+<head>
+    <title>Log in</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <style>
+        .error-message {
+            color: red;
+            font-size: 0.8em;
+            margin-top: 5px;
+        }
+        .is-invalid {
+            border-color: red;
+        }
+        .form-control-sm::placeholder {
+            color: #999;
+            font-size: 0.9em;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        <nav class="navbar navbar-expand-sm bg-warning">
+            <ul class="navbar-nav fw-bold">
+              <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+              <li class="nav-item"><a class="nav-link" href="about1.html">About</a></li>
+              <li class="nav-item"><a class="nav-link" href="User Dashboard1.html">Dashboard</a></li>
+              <li class="nav-item"><a class="nav-link" href="Expense_PAGE1.html">Expenses</a></li>
+              <li class="nav-item"><a class="nav-link" href="method and plan1.html">Plans</a></li>
+              <li class="nav-item"><a class="nav-link" href="report1.html">Reports</a></li>
+              <li class="nav-item"><a class="nav-link" href="achievement1.html">Achievements</a></li>
+              <li class="nav-item"><a class="nav-link" href="calculate.html">Calculator</a></li>
+              <li class="nav-item"><a class="nav-link" href="funpage.html">Fun Page</a></li>
+              <li class="nav-item"><a class="nav-link" href="questionnaire.html">Questionnaire</a></li>
+              <li class="nav-item"><a class="nav-link" href="Contact us1.html">Contact us</a></li>
+            </ul>
+        </nav>   
+    </div>
+  
+    <a href="User Dashboard1.html"> 
+        <img src="row1.jpg" alt="Back" style="height:30px;width:30px;" />
+        Back
+    </a><br/>
+
+    <div class="container">
+    <h2 class="text-success">Log in FUNDLY</h2>
+    <form id="loginForm" action="process_login.php" method="post" class="was-validated">
+        <div class="mb-3 mt-3">
+            <label for="Email">Email:</label>
+            <input name="Email" id="Email" type="email" class="form-control-sm" 
+                   placeholder="e.g. example@domain.com" 
+                   title="Please enter your email address in format: example@domain.com"
+                   required/>
+            <div class="invalid-feedback email-error">Please enter a valid email address.</div>
+            <br/>
+        </div>
+
+        <div class="mb-3 mt-3">
+            <label for="psw">Password:</label>
+            <input name="Password" id="psw" type="password" class="form-control-sm" 
+                   minlength="8" 
+                   placeholder="At least 8 characters" 
+                   title="Password must be at least 8 characters long"
+                   required/>
+            <div class="invalid-feedback password-error">Password must be at least 8 characters long.</div>
+            <br/>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-outline-info mt-3">Sign in</button> <br/>
+            No account yet? Register now and
+            enjoy the benefits.<br/>
+        <button type="button" class="btn btn-primary btn-outline-info mt-3" onclick="location.href='signup.html'">Sign up</button> 
+    </form>
+    </div>
+
+    <hr/>
+    <div class="container-fluid">
+        <a class="text-dark" href="index.html"> 
+        <img src="home.jpg" alt="Home Page" class="float-start" style="width:45px;height: 45px;"/><br/> Home Page
+        </a><br/>
+        <pre class="text-success" style="text-align: center;">
+        Thank you for choosing FUNDLY–<br/><span class="text-muted">                   Your partner in financial growth!</span></pre>
+    </div>
+
+    <div class="container mt-3 bg-success text-white fst-italic" style="text-align: right;">
+        <h6>fundly</h6>
+    </div>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            
+            // Reset previous error states
+            document.getElementById('Email').classList.remove('is-invalid');
+            document.getElementById('psw').classList.remove('is-invalid');
+            
+            let isValid = true;
+            
+            // Email validation
+            const email = document.getElementById('Email').value;
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                document.getElementById('Email').classList.add('is-invalid');
+                document.querySelector('.email-error').textContent = 'Please enter a valid email address (e.g. example@domain.com).';
+                isValid = false;
+            } else if (email.trim() === '') {
+                document.getElementById('Email').classList.add('is-invalid');
+                document.querySelector('.email-error').textContent = 'Email is required.';
+                isValid = false;
+            }
+            
+            // Password validation
+            const password = document.getElementById('psw').value;
+            if (password.length < 8) {
+                document.getElementById('psw').classList.add('is-invalid');
+                document.querySelector('.password-error').textContent = 'Password must be at least 8 characters long.';
+                isValid = false;
+            } else if (password.trim() === '') {
+                document.getElementById('psw').classList.add('is-invalid');
+                document.querySelector('.password-error').textContent = 'Password is required.';
+                isValid = false;
+            }
+            
+            // If all validations pass, submit the form
+            if (isValid) {
+                this.submit();
+            }
+        });
+
+        // Real-time validation for better UX
+        document.getElementById('Email').addEventListener('input', function() {
+            const email = this.value;
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            
+            if (email.trim() === '') {
+                this.classList.remove('is-invalid');
+            } else if (!emailRegex.test(email)) {
+                this.classList.add('is-invalid');
+                document.querySelector('.email-error').textContent = 'Please enter a valid email address (e.g. example@domain.com).';
+            } else {
+                this.classList.remove('is-invalid');
+            }
+        });
+
+        document.getElementById('psw').addEventListener('input', function() {
+            const password = this.value;
+            
+            if (password.trim() === '') {
+                this.classList.remove('is-invalid');
+            } else if (password.length < 8) {
+                this.classList.add('is-invalid');
+                document.querySelector('.password-error').textContent = 'Password must be at least 8 characters long.';
+            } else {
+                this.classList.remove('is-invalid');
+            }
+        });
+    </script>
+</body>
+</html>

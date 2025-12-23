@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Expense Tracker</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <style>
+    th, td { text-align: center; vertical-align: middle; }
+    .error-message {
+      color: red;
+      font-size: 0.8em;
+      margin-top: 5px;
+    }
+    .is-invalid {
+      border-color: red;
+    }
+    .form-control-sm::placeholder {
+      color: #999;
+      font-size: 0.9em;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body class="bg-light">
+
+  <!-- Navbar -->
+  <div class="container-fluid">
+    <nav class="navbar navbar-expand-sm bg-warning">
+      <ul class="navbar-nav fw-bold">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="about1.html">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="User Dashboard1.html">Dashboard</a></li>
+        <li class="nav-item"><a class="nav-link" href="Expense_PAGE1.html">Expenses</a></li>
+        <li class="nav-item"><a class="nav-link" href="method and plan1.html">Plans</a></li>
+        <li class="nav-item"><a class="nav-link" href="report1.html">Reports</a></li>
+        <li class="nav-item"><a class="nav-link" href="achievement1.html">Achievements</a></li>
+        <li class="nav-item"><a class="nav-link" href="calculate.html">Calculator</a></li>
+        <li class="nav-item"><a class="nav-link" href="funpage.html">Fun Page</a></li>
+        <li class="nav-item"><a class="nav-link" href="questionnaire.html">Questionnaire</a></li>
+        <li class="nav-item"><a class="nav-link" href="Contact us1.html">Contact us</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <div class="container-fluid text-light bg-success" style="text-align:center;">
+    <img src="22.png" alt="" class="float-start" style="width: 3in;height: 3in;">
+    <h1 class="p-5">Expense Tracker</h1>
+    <h6 class="fst-italic" >Tracking your expenses helps identify areas where you can save <br/>
+        Your Money on Your Terms
+    </h6> 
+  </div>
+  <br/>
+
+  <div class="row">
+    <div class="dropdown">
+      <button type="button" class="btn btn-warning dropdown-toggle" data-bs-toggle="dropdown">Expense Tracker</button>
+      <ul class="dropdown-menu">
+        <li><a class="dropdown-item" href="#1">Definition of Expense Tracker</a></li>
+        <li><hr class="dropdown-divider"></li>
+        <li><a class="dropdown-item" href="#2">Key Features of Expense Trackers</a></li>
+        <li><hr class="dropdown-divider"></li>
+        <li><a class="dropdown-item" href="#3">Weekly expense</a></li>
+        <li><hr class="dropdown-divider"></li>
+        <li><a class="dropdown-item" href="#4">Monthly expense</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="container">
+    <h6 id="1"></h6>
+    <img src="expense.png" class="float-end" style="width: 2in;height: 2in;"/>
+    <h2 class="fw-bold text-success" >What is Expense Tracker ?</h2>
+    <p> An expense tracker is a tool or application designed to help individuals, households, or businesses monitor 
+    and manage their financial expenditures. By systematically recording and categorizing expenses, these trackers 
+    offer a clear view of where money is being spent and help users make more informed financial decisions.
+    
+    The primary goal of an expense tracker is to give users a detailed insight into their spending habits, 
+    allowing them to identify areas where they might be overspending or where they can cut costs. 
+    Whether you are trying to stick to a monthly budget, save for a big purchase, or simply become more 
+    aware of your financial habits, an expense tracker is an invaluable tool.
+    </p>
+    <br/><br/><hr/>
+
+    <h6 id="2"></h6>
+    <h2 class="fw-bold text-success">Key Features of Expense Trackers:</h2>
+    <dl>
+        <dt>Expense Input:</dt>
+        <dd>Users can log their daily, weekly, or monthly expenses, including details like the amount, category (e.g., food, housing, entertainment), and payment method.</dd>
+        <br/>
+
+        <dt>Categorization:</dt>
+        <dd>Expenses are organized into categories (like transportation, food, bills), helping users understand where their money goes.</dd>
+        <br/>
+
+        <dt>Budgeting:</dt>
+        <dd> Many expense trackers allow users to set spending limits for different categories and compare actual spending against budgeted amounts.</dd>
+        <br/>
+
+        <dt>Visualization: </dt>
+        <dd>Most trackers offer graphs and charts that visually represent spending patterns, making it easier to identify trends and areas for improvement.</dd>
+        <br/>
+
+        <dt>Reports:</dt>
+        <dd>Expense trackers often generate detailed reports, summarizing spending over a certain period (weekly, monthly, or yearly).</dd>
+        <br/>
+
+        <dt>Reminders:</dt>
+        <dd>Some trackers can send alerts for upcoming bills or remind users to record their expenses regularly.</dd>
+    </dl>
+  </div>
+  <hr/>
+
+  <div class="container mt-3">
+    <h2 class="text-center mb-4">Weekly Expense Tracker</h2>
+    <h6 id="3"></h6>
+    
+    <!-- Weekly Form -->
+    <form id="weeklyExpenseForm" onsubmit="submitWeeklyExpense(event)" action="process_expense.php" method="post" >    
+        <input type="hidden" name="expense_type" value="weekly">
+      <div class="mb-2">
+        <label for="weekDay" class="form-label">Week</label>
+        <input type="text" id="weekDay" name="weekDay" class="form-control" 
+               placeholder="e.g. Week 1, January" 
+               title="Enter the week identifier (e.g. Week 1, January)"
+               required>
+        <div class="error-message" id="weekDayError"></div>
+      </div>
+      <div class="mb-2">
+        <label for="weekCategory" class="form-label">Category</label>
+        <select id="weekCategory" name="weekCategory" class="form-select" required>
+          <option value="">Select a category</option>
+          <option>Food</option>
+          <option>Transportation</option>
+          <option>Family</option>
+          <option>Phone Bills</option>
+          <option>Entertainment</option>
+          <option>Others</option>
+        </select>
+        <div class="error-message" id="weekCategoryError"></div>
+      </div>
+      <div class="mb-2">
+        <label for="weekAmount" class="form-label">Amount</label>
+        <input type="number" id="weekAmount" name="weekAmount" class="form-control" 
+               placeholder="e.g. 150.50" 
+               title="Enter the expense amount (positive number)"
+               min="0.01" step="0.01" required>
+        <div class="error-message" id="weekAmountError"></div>
+      </div>
+      <div class="mb-3">
+        <label for="weekFrequency" class="form-label">Frequency</label>
+        <input type="text" id="weekFrequency" name="weekFrequency" class="form-control" 
+               placeholder="e.g. 5" 
+               title="Enter how often this expense occurs"
+               min="1" max="50" step="1" required>
+        <div class="error-message" id="weekFrequencyError"></div>
+      </div>
+      <button type="submit" class="btn btn-primary">Add Weekly Expense</button>
+    </form>
+
+    <!-- Weekly Table -->
+    <h4>Weekly Expenses</h4>
+    <table class="table table-bordered table-striped">
+      <thead class="table-secondary">
+        <tr>
+          <th>Week</th>
+          <th>Category</th>
+          <th>Amount</th>
+          <th>Frequency</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="weeklyExpenseTableBody"></tbody>
+    </table>
+
+    <hr>
+    <h2 class="text-center mb-4">Daily Expense Tracker</h2>
+    
+    <!-- Daily Form -->
+    <form id="dailyExpenseForm" onsubmit="submitDailyExpense(event)" action="process_expense.php" method="post" >    
+        <input type="hidden" name="expense_type" value="daily">
+      <div class="mb-2">
+        <label for="day" class="form-label">Day</label>
+        <input type="text" id="day" name="day" class="form-control" 
+               placeholder="e.g. Monday, 2023-01-01" 
+               title="Enter the day (e.g. Monday or date)"
+               required>
+        <div class="error-message" id="dayError"></div>
+      </div>
+      <div class="mb-2">
+        <label for="category" class="form-label">Category</label>
+        <select id="category" name="category" class="form-select" required>
+          <option value="">Select a category</option>
+          <option>Food</option>
+          <option>Transportation</option>
+          <option>Family</option>
+          <option>Phone Bills</option>
+          <option>Entertainment</option>
+          <option>Others</option>
+        </select>
+        <div class="error-message" id="categoryError"></div>
+      </div>
+      <div class="mb-2">
+        <label for="amount" class="form-label">Amount</label>
+        <input type="number" id="amount" name="amount" class="form-control" 
+               placeholder="e.g. 25.75" 
+               title="Enter the expense amount (positive number)"
+               min="0.01" step="0.01" required>
+        <div class="error-message" id="amountError"></div>
+      </div>
+      <div class="mb-3">
+        <label for="frequency" class="form-label">Frequency</label>
+        <input type="text" id="frequency" name="frequency" class="form-control" 
+               placeholder="e.g. 5" 
+               title="Enter how often this expense occurs"
+               min="1" max="50" step="1" required>
+        <div class="error-message" id="frequencyError"></div>
+      </div>
+      <button type="submit" class="btn btn-primary">Add Daily Expense</button>
+    </form>
+    
+    <!-- Daily Table -->
+    <h4>Daily Expenses</h4>
+    <table class="table table-bordered table-striped">
+      <thead class="table-secondary">
+        <tr>
+          <th>Day</th>
+          <th>Category</th>
+          <th>Amount</th>
+          <th>Frequency</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="dailyExpenseTableBody"></tbody>
+    </table>
+
+    <!-- Monthly Income Checker -->
+    <div class="mt-4">
+      <h6 id="4"></h6>
+      <h3 class="text-center mb-4">Check Monthly Expenses</h3>
+      <div class="mb-3">
+        <label for="monthlyIncome" class="form-label">Enter Monthly Income</label>
+        <input type="number" id="monthlyIncome" class="form-control" 
+               placeholder="e.g. 5000" 
+               title="Enter your monthly income"
+               min="0.01" step="0.01" required>
+        <div class="error-message" id="monthlyIncomeError"></div>
+      </div>
+      <button id="checkExpensesBtn" class="btn btn-danger" onclick="checkExpenses()">Check Expenses</button>
+      <div id="expenseCheckResult" class="mt-2 text-info fw-bold"></div>
+    </div>
+
+    <!-- Search Areas -->
+    <div class="mt-4">
+      <h5>Search Daily Expenses by Day</h5>
+      <input type="text" id="searchDailyInput" placeholder="Enter day to search" class="form-control mb-2">
+      <button class="btn btn-secondary" onclick="searchDailyExpense()">Search</button>
+      <div id="searchDailyResult" class="mt-2 text-info fw-bold"></div>
+    </div>
+
+    <div class="mt-4">
+      <h5>Search Weekly Expenses by Day</h5>
+      <input type="text" id="searchWeeklyInput" placeholder="Enter day to search" class="form-control mb-2">
+      <button class="btn btn-secondary" onclick="searchWeeklyExpense()">Search</button>
+      <div id="searchWeeklyResult" class="mt-2 text-info fw-bold"></div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="container-fluid mt-5">
+    <a class="text-dark" href="index.html">
+      <img src="home.jpg" alt="Home Page" class="float-start" style="width:45px;height: 45px;"/><br/> Home Page
+    </a><br/>
+    <pre class="text-success text-center">Thank you for choosing FUNDLY–<br/><span class="text-muted">Your partner in financial growth!</span></pre>
+  </div>
+
+  <div class="container mt-3 bg-success text-white fst-italic text-end">
+    <h6>fundly</h6>
+  </div>
+
+  <!-- JavaScript Logic -->
+  <script>
+    function Expense(day, category, amount, frequency) {
+      this.day = day;
+      this.category = category;
+      this.amount = amount;
+      this.frequency = frequency;
+    }
+
+    const weeklyExpenses = JSON.parse(localStorage.getItem("weeklyExpenses")) || [];
+    const dailyExpenses = JSON.parse(localStorage.getItem("dailyExpenses")) || [];
+
+    function updateWeeklyExpenseTable() {
+      const tbody = document.getElementById("weeklyExpenseTableBody");
+      tbody.innerHTML = "";
+      weeklyExpenses.forEach((exp, index) => {
+        const row = `<tr>
+          <td>${exp.day}</td>
+          <td>${exp.category}</td>
+          <td>${exp.amount}</td>
+          <td>${exp.frequency}</td>
+          <td><button class="btn btn-danger" onclick="deleteWeeklyExpense(${index})">Delete</button></td>
+        </tr>`;
+        tbody.innerHTML += row;
+      });
+    }
+
+    function updateDailyExpenseTable() {
+      const tbody = document.getElementById("dailyExpenseTableBody");
+      tbody.innerHTML = "";
+      dailyExpenses.forEach((exp, index) => {
+        const row = `<tr>
+          <td>${exp.day}</td>
+          <td>${exp.category}</td>
+          <td>${exp.amount}</td>
+          <td>${exp.frequency}</td>
+          <td><button class="btn btn-danger" onclick="deleteDailyExpense(${index})">Delete</button></td>
+        </tr>`;
+        tbody.innerHTML += row;
+      });
+    }
+
+    // Form Validation Functions
+    function validateWeeklyForm() {
+      let isValid = true;
+      
+      // Reset previous errors
+      document.getElementById('weekDayError').textContent = '';
+      document.getElementById('weekCategoryError').textContent = '';
+      document.getElementById('weekAmountError').textContent = '';
+      document.getElementById('weekFrequencyError').textContent = '';
+      
+      // Validate Week Day
+      const weekDay = document.getElementById('weekDay').value.trim();
+      if (weekDay === '') {
+        document.getElementById('weekDayError').textContent = 'Week identifier is required';
+        isValid = false;
+      }
+      
+      // Validate Category
+      const weekCategory = document.getElementById('weekCategory').value;
+      if (weekCategory === '') {
+        document.getElementById('weekCategoryError').textContent = 'Category is required';
+        isValid = false;
+      }
+      
+      // Validate Amount
+      const weekAmount = document.getElementById('weekAmount').value;
+      if (weekAmount === '' || isNaN(weekAmount)) {
+        document.getElementById('weekAmountError').textContent = 'Valid amount is required';
+        isValid = false;
+      } else if (parseFloat(weekAmount) <= 0) {
+        document.getElementById('weekAmountError').textContent = 'Amount must be positive';
+        isValid = false;
+      }
+      
+      // Validate Frequency
+      const weekFrequency = document.getElementById('weekFrequency').value.trim();
+      if (weekFrequency === '') {
+        document.getElementById('weekFrequencyError').textContent = 'Frequency is required';
+        isValid = false;
+      }
+      
+      return isValid;
+    }
+
+    function validateDailyForm() {
+      let isValid = true;
+      
+      // Reset previous errors
+      document.getElementById('dayError').textContent = '';
+      document.getElementById('categoryError').textContent = '';
+      document.getElementById('amountError').textContent = '';
+      document.getElementById('frequencyError').textContent = '';
+      
+      // Validate Day
+      const day = document.getElementById('day').value.trim();
+      if (day === '') {
+        document.getElementById('dayError').textContent = 'Day is required';
+        isValid = false;
+      }
+      
+      // Validate Category
+      const category = document.getElementById('category').value;
+      if (category === '') {
+        document.getElementById('categoryError').textContent = 'Category is required';
+        isValid = false;
+      }
+      
+      // Validate Amount
+      const amount = document.getElementById('amount').value;
+      if (amount === '' || isNaN(amount)) {
+        document.getElementById('amountError').textContent = 'Valid amount is required';
+        isValid = false;
+      } else if (parseFloat(amount) <= 0) {
+        document.getElementById('amountError').textContent = 'Amount must be positive';
+        isValid = false;
+      }
+      
+      // Validate Frequency
+      const frequency = document.getElementById('frequency').value.trim();
+      if (frequency === '') {
+        document.getElementById('frequencyError').textContent = 'Frequency is required';
+        isValid = false;
+      }
+      
+      return isValid;
+    }
+
+    // Initial Table Update on Page Load
+    updateWeeklyExpenseTable();
+    updateDailyExpenseTable();
+
+    document.getElementById("weeklyExpenseForm").addEventListener("submit", function(event) {
+      event.preventDefault();
+      
+      if (validateWeeklyForm()) {
+        const day = document.getElementById("weekDay").value;
+        const category = document.getElementById("weekCategory").value;
+        const amount = parseFloat(document.getElementById("weekAmount").value);
+        const frequency = document.getElementById("weekFrequency").value;
+        const newExpense = new Expense(day, category, amount, frequency);
+        weeklyExpenses.push(newExpense);
+        localStorage.setItem("weeklyExpenses", JSON.stringify(weeklyExpenses));
+        updateWeeklyExpenseTable();
+        this.reset();
+      }
+    });
+
+    document.getElementById("dailyExpenseForm").addEventListener("submit", function(event) {
+      event.preventDefault();
+      
+      if (validateDailyForm()) {
+        const day = document.getElementById("day").value;
+        const category = document.getElementById("category").value;
+        const amount = parseFloat(document.getElementById("amount").value);
+        const frequency = document.getElementById("frequency").value;
+        const newExpense = new Expense(day, category, amount, frequency);
+        dailyExpenses.push(newExpense);
+        localStorage.setItem("dailyExpenses", JSON.stringify(dailyExpenses));
+        updateDailyExpenseTable();
+        this.reset();
+      }
+    });
+
+    function deleteWeeklyExpense(index) {
+      weeklyExpenses.splice(index, 1);
+      localStorage.setItem("weeklyExpenses", JSON.stringify(weeklyExpenses));
+      updateWeeklyExpenseTable();
+    }
+
+    function deleteDailyExpense(index) {
+      dailyExpenses.splice(index, 1);
+      localStorage.setItem("dailyExpenses", JSON.stringify(dailyExpenses));
+      updateDailyExpenseTable();
+    }
+
+    function searchDailyExpense() {
+      const keyword = document.getElementById("searchDailyInput").value.toLowerCase();
+      const result = dailyExpenses.filter(e => e.day.toLowerCase() === keyword);
+      const resultDiv = document.getElementById("searchDailyResult");
+      resultDiv.innerHTML = result.length > 0
+        ? result.map(e => `Found: ${e.day} | ${e.category} | ${e.amount} | ${e.frequency}`).join("<br>")
+        : "No expense found for that day.";
+    }
+
+    function searchWeeklyExpense() {
+      const keyword = document.getElementById("searchWeeklyInput").value.toLowerCase();
+      const result = weeklyExpenses.filter(e => e.day.toLowerCase() === keyword);
+      const resultDiv = document.getElementById("searchWeeklyResult");
+      resultDiv.innerHTML = result.length > 0
+        ? result.map(e => `Found: ${e.day} | ${e.category} | ${e.amount} | ${e.frequency}`).join("<br>")
+        : "No expense found for that day.";
+    }
+
+    function checkExpenses() {
+      const monthlyIncomeInput = document.getElementById("monthlyIncome");
+      const monthlyIncome = parseFloat(monthlyIncomeInput.value);
+      
+      if (isNaN(monthlyIncome) || monthlyIncome <= 0) {
+        document.getElementById("monthlyIncomeError").textContent = "Please enter a valid positive income amount";
+        return;
+      } else {
+        document.getElementById("monthlyIncomeError").textContent = "";
+      }
+      
+      let totalExpenses = 0;
+      weeklyExpenses.forEach(exp => totalExpenses += exp.amount);
+      dailyExpenses.forEach(exp => totalExpenses += exp.amount);
+
+      const resultDiv = document.getElementById("expenseCheckResult");
+      if (totalExpenses > monthlyIncome) {
+        resultDiv.innerHTML = `Warning: Expenses (${totalExpenses.toFixed(2)}) exceed monthly income (${monthlyIncome.toFixed(2)})!`;
+        resultDiv.style.color = "red";
+      } else {
+        resultDiv.innerHTML = `Expenses (${totalExpenses.toFixed(2)}) are within monthly income (${monthlyIncome.toFixed(2)}).`;
+        resultDiv.style.color = "green";
+      }
+    }
+
+async function submitWeeklyExpense(event) {
+  event.preventDefault();
+  
+  const formData = {
+    weekDay: document.getElementById('weekDay').value,
+    weekCategory: document.getElementById('weekCategory').value,
+    weekAmount: document.getElementById('weekAmount').value,
+    weekFrequency: document.getElementById('weekFrequency').value
+  };
+
+  try {
+    const response = await fetch('save_weekly.php', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(formData)
+    });
+    
+    const result = await response.text();
+    alert(result);
+    location.reload(); 
+  } catch (error) {
+    console.error('Error:', error);
+  }
+}
+
+
+async function submitDailyExpense(event) {
+  event.preventDefault();
+  
+  const formData = {
+    day: document.getElementById('day').value,
+    category: document.getElementById('category').value,
+    amount: document.getElementById('amount').value,
+    frequency: document.getElementById('frequency').value
+  };
+
+  try {
+    const response = await fetch('save_daily.php', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(formData)
+    });
+    
+    const result = await response.text();
+    alert(result);
+    location.reload();
+  } catch (error) {
+    console.error('Error:', error);
+  }
+}
+
+async function loadWeeklyExpenses() {
+  try {
+    const response = await fetch('get_weekly.php');
+    const expenses = await response.json();
+    
+    const tbody = document.getElementById('weeklyExpenseTableBody');
+    tbody.innerHTML = '';
+    
+    expenses.forEach(expense => {
+      const row = `<tr>
+        <td>${expense.week_name}</td>
+        <td>${expense.category}</td>
+        <td>${expense.amount}</td>
+        <td>${expense.frequency}</td>
+        <td><button class="btn btn-danger" onclick="deleteExpense('weekly', ${expense.expense_id})">Delete</button></td>
+      </tr>`;
+      tbody.innerHTML += row;
+    });
+  } catch (error) {
+    console.error('Error:', error);
+  }
+}
+
+
+async function loadDailyExpenses() {
+  try {
+    const response = await fetch('get_daily.php');
+    const expenses = await response.json();
+    
+    const tbody = document.getElementById('dailyExpenseTableBody');
+    tbody.innerHTML = '';
+    
+    expenses.forEach(expense => {
+      const row = `<tr>
+        <td>${expense.day_date}</td>
+        <td>${expense.category}</td>
+        <td>${expense.amount}</td>
+        <td>${expense.frequency}</td>
+        <td><button class="btn btn-danger" onclick="deleteExpense('daily', ${expense.expense_id})">Delete</button></td>
+      </tr>`;
+      tbody.innerHTML += row;
+    });
+  } catch (error) {
+    console.error('Error:', error);
+  }
+}
+
+
+document.addEventListener('DOMContentLoaded', () => {
+  loadWeeklyExpenses();
+  loadDailyExpenses();
+});
+  </script>
+
+  <a href="Inlinked html" id="1"></a>
+  <a href="Inlinked html" id="2"></a>
+  <a href="Inlinked html" id="3"></a>
+  <a href="Inlinked html" id="4"></a>
+
+</body>
+</html>

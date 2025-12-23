@@ -1,0 +1,173 @@
+<html>
+<head>
+    <title>Questionnaire</title>
+  
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</head>
+<body>
+    <div class="container-fluid">
+        <nav class="navbar navbar-expand-sm bg-warning">
+            <ul class="navbar-nav fw-bold">
+              <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li><br/>
+              <li class="nav-item"><a class="nav-link" href="about1.html">About</a></li><br/>
+              <li class="nav-item"><a class="nav-link" href="User Dashboard1.html">Dashboard</a></li>
+              <li class="nav-item"><a class="nav-link" href="Expense_PAGE1.html">Expenses</a></li>
+              <li class="nav-item"><a class="nav-link" href="method and plan1.html">Plans</a></li>
+              <li class="nav-item"><a class="nav-link" href="report1.html">Reports</a></li>
+              <li class="nav-item"><a class="nav-link" href="achievement1.html">Achievements</a></li>
+              <li class="nav-item"><a class="nav-link" href="Contact us1.html">Contact us</a></li>
+            </ul>
+        </nav>   
+    </div>
+  
+
+    <a href="Contact us1.html" > 
+        <img src="row1.jpg" alt="Back" style="height:30px;width:30px;" />
+        Back
+    </a><br/>
+
+
+    <div class="container">
+        <h2 class="text-success">Support center</h2>
+        <form action="https://httpbin.org/get" method="get"  class="was-validated">
+            <div class="mb-3 mt-3">
+                <label for="name" >Name:</label>
+                <input name="name" id="name" type="text" class="form-control-sm" placeholder="Enter Your Name" required pattern="^[A-Za-z\s]{3,}$"/>
+                <div class="invalid-feedback">Please enter your name that should include letters(at least 3 letters) and spaces only .</div>
+                <br/>
+            </div>
+
+            <div class="mb-3">
+                <label for="phone" >Phone Number:</label>    
+                <input name="phone" id="phone" type="text" maxlength="8" class="form-control-sm" placeholder="Enter Your Phone Number" required pattern="^[0-9]{8}$"/>
+                <div class="invalid-feedback">Please enter your phone number with 8 digits only.</div>
+                <br/>
+            </div>
+
+            <div class="mb-3 mt-3">
+                <label for="Age" >Age:</label>    
+                <input name="Age" id="Age" type="text" maxlength="2" class="form-control-sm" placeholder="Enter Your Age" required pattern="^(1[89]|[2-9][0-9])$"/>
+                <div class="invalid-feedback">Age must be between 18 - 99 years.</div>
+                <br/>
+            </div>
+            
+            <div class="mb-3 mt-3">
+                <label for="gender" class="form-label">Gender</label>
+                    <select name="gender" id="gender" class="form-control-sm" required>
+                        <option value="">Choose...</option>
+                        <option>Female</option>
+                        <option>Male</option>
+                    </select>
+                    <div class="invalid-feedback">Please select your gender.</div>
+            </div><br/>
+
+            <div class="mb-3 mt-3">
+                <label for="Fin-Status" class="form-label">Financial status:</label>
+                    <select name="Fin-Status" id="Fin-Status" class="form-control-sm" required>
+                        <option value="">Choose...</option>
+                        <option>Student</option>
+                        <option>Employee</option>
+                        <option>Retired</option>
+                        <option>Laid off</option>
+                        <option>Other</option>
+                    </select>
+                <div class="invalid-feedback">Please select your statu.</div>
+                    
+            </div><br/>
+
+            <div class="mb-3">
+                <label for="feedback" class="form-label">Feedback</label>
+                <textarea class="form-control" id="feedback" name="feedback" rows="4" placeholder="Type your feedback here" required></textarea>
+                <div class="invalid-feedback">Please enter your feedback.</div>
+            </div>
+
+        <br/>
+
+        <div class="mb-3">
+            <label class="form-label">what you prefer to contact with you ?</label><br>    
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" name="prefer" id="ee" >
+                <label class="form-check-label" for="ee" >Email</label>  <br/>
+            </div>
+            <div class="form-check">   
+                <input class="form-check-input" type="checkbox" id="mm" name="prefer">
+                <label class="form-check-label" for="mm" >Mobile Number</label>  <br/>    
+            </div>
+        </div>
+       
+    <div class="container-sm mb-3">
+        <label class="form-label">Rate your experience with FUNDLY website:</label><br>
+        <div class="form-check form-check-inline">
+          <input class="form-check-input" type="radio" name="S" id="rate1" value="1" required>
+          <label class="form-check-label" for="rate1">1</label>
+        </div>
+        <div class="form-check form-check-inline">
+          <input class="form-check-input" type="radio" name="S" id="rate2" value="2">
+          <label class="form-check-label" for="rate2">2</label>
+        </div>
+        <div class="form-check form-check-inline">
+          <input class="form-check-input" type="radio" name="S" id="rate3" value="3">
+          <label class="form-check-label" for="rate3">3</label>
+        </div>
+        <div class="form-check form-check-inline">
+          <input class="form-check-input" type="radio" name="S" id="rate4" value="4">
+          <label class="form-check-label" for="rate4">4</label>
+        </div>
+        <div class="form-check form-check-inline">
+          <input class="form-check-input" type="radio" name="S" id="rate5" value="5">
+          <label class="form-check-label" for="rate5">5</label>
+        </div>
+      </div>
+
+
+
+        <br/>
+        <div class="container-sm mb-3">    
+        <input name="Reset" type="reset" class="btn btn-primary btn-outline-info mt-3"/>  
+        <button type="submit" class="btn btn-primary btn-outline-info mt-3">Submit Form</button>
+        </div>
+    </form>
+        
+    <!-- JavaScript for Validation -->
+<script>
+    // Example starter JavaScript for disabling form submissions if there are invalid fields
+    (function () {
+      'use strict'
+      var form = document.getElementById('questionnaireForm');
+    
+      form.addEventListener('submit', function (event) {
+        if (!form.checkValidity()) {
+          event.preventDefault();
+          event.stopPropagation();
+        }
+        form.classList.add('was-validated');
+      }, false);
+    })();
+    
+    // Comments:
+    // - The code listens for the submit event
+    // - It checks if the form is valid based on HTML5 and pattern attributes
+    // - If invalid, submission is stopped and Bootstrap validation styles are shown
+    </script>
+
+    </div>
+
+    <hr/>
+    <div class="container-fluid">
+        <a class="text-dark" href="index.html" > 
+        <img src="home.jpg" alt="Home Page" class="float-start" style="width:45px;height: 45px;"/><br/> Home Page
+        </a><br/>
+        <pre class="text-success" style="text-align: center;">
+        Thank you for choosing FUNDLY–<br/><span class="text-muted">                   Your partner in financial growth!</span></pre>
+    </div>
+
+    <div class="container mt-3 bg-success text-white fst-italic " style="text-align: right;">
+        <h6>fundly</h6>
+    </div>
+    </body>
+
+</html>

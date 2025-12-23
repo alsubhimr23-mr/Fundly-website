@@ -1,0 +1,183 @@
+<html>
+    <head>
+        <title>Reports & Analytic</title>
+  
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+<body>
+    <div class="container-fluid">
+        <nav class="navbar navbar-expand-sm bg-warning">
+            <ul class="navbar-nav fw-bold">
+              <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+              <li class="nav-item"><a class="nav-link" href="about1.html">About</a></li>
+              <li class="nav-item"><a class="nav-link" href="User Dashboard1.html">Dashboard</a></li>
+              <li class="nav-item"><a class="nav-link" href="Expense_PAGE1.html">Expenses</a></li>
+              <li class="nav-item"><a class="nav-link" href="method and plan1.html">Plans</a></li>
+              <li class="nav-item"><a class="nav-link" href="report1.html">Reports</a></li>
+              <li class="nav-item"><a class="nav-link" href="achievement1.html">Achievements</a></li>
+              <li class="nav-item"><a class="nav-link" href="calculate.html">Calculator</a></li>
+              <li class="nav-item"><a class="nav-link" href="funpage.html">Fun Page</a></li>
+              <li class="nav-item"><a class="nav-link" href="questionnaire.html">Questionnaire</a></li>
+              <li class="nav-item"><a class="nav-link" href="Contact us1.html">Contact us</a></li>
+            </ul>
+        </nav>   
+    </div>
+  
+
+    <div class="container-fluid  text-light bg-success" style="text-align:center;">
+        <img src="22.png" alt="" class="float-start pb-5" style="width: 3in;height: 3in;">
+        <h1 class="p-5">Reports & Analytic </h1> <br/>
+    </div>
+    
+
+    <div class="container">
+        <div class="col">            
+            <h2 class="fw-bold text-success" >Tool for analyzing spending by category & visualizing financial habits</h2>
+            <p class="p">This tool is designed to provide users with a comprehensive and intuitive way to track and manage their finances. it helps individuals gain a deeper understanding of their spending habits and make informed decisions about their financial health.</p>
+            <br/><br/><br/>
+        </div>
+    
+        <div class="col">            
+            <h2 class="fw-bold text-success" >Benefits of analytics tools:</h2>
+            <p class="p">
+                <ul>
+                    <li>enhanced user engagement: by providing users with an interactive, data-driven experience, the tool encourages regular visits to the website. users can continuously track their financial habits, which fosters a deeper connection with the platform.</li>
+                    <li>educational value: this tool not only helps users manage money but also educates them about their spending behaviors. the monthly summaries and graphs create an easy-to-understand financial overview, making it accessible to both beginners and advanced users.</li>
+                    <li>personalized financial advice: the smart suggestions feature provides tailored advice, which can significantly enhance the user experience and set the website apart as a resource for proactive financial management.</li>
+                    <li>motivation to save: the tool's ability to warn users when they're overspending and suggest ways to reduce expenses can motivate them to save more effectively, ultimately leading to better financial outcomes.</li>
+                </ul>
+            </p>
+            <br/><hr/>
+        </div>
+
+        <div class="col">
+            <h2 class="fw-bold text-success">Features of the analytics tool</h2>    
+            <table class="table table-striped ">
+            <thead>
+                <tr>
+                    <th>generate charts and graphs showing spending habits</th>
+                    <th>analyze spending by category</th>
+                    <th>monthly or annual reports summarizing spending patterns</th>
+                </tr>
+            </thead>
+            <tbody>   
+                <tr>
+                    <td>visualize spending data through interactive graphs and charts.</td>
+                    <td>get insights into how money is spent across different categories.</td>
+                    <td>review summaries of your financial health through periodic reports.</td>
+                </tr>
+            </tbody> 
+            </table><hr/>
+            
+        </div>
+            
+    </div> 
+
+    <!-- Charts -->
+    <div class="container mt-5">
+        <h2 class="fw-bold text-success">Spending Breakdown by Category</h2>
+        <canvas id="expenseChart" width="400" height="400"></canvas>
+
+        <h2 class="fw-bold text-success mt-5">Spending Trend Over Time</h2>
+        <canvas id="lineChart" width="400" height="400"></canvas>
+
+        <h2 class="fw-bold text-success mt-5">Spending Breakdown by Category (Bar Chart)</h2>
+        <canvas id="barChart" width="400" height="400"></canvas>
+    </div>
+
+    <script>
+    window.onload = function() {
+        const weeklyExpenses = JSON.parse(localStorage.getItem("weeklyExpenses")) || [];
+        const dailyExpenses = JSON.parse(localStorage.getItem("dailyExpenses")) || [];
+    
+        let categories = [];
+        let amounts = [];
+        let spendingTrends = [];
+        let monthlySpending = [];
+    
+        weeklyExpenses.forEach(exp => {
+            if (categories.includes(exp.category)) {
+                amounts[categories.indexOf(exp.category)] += exp.amount;
+            } else {
+                categories.push(exp.category);
+                amounts.push(exp.amount);
+            }
+        });
+    
+        dailyExpenses.forEach(exp => {
+            if (categories.includes(exp.category)) {
+                amounts[categories.indexOf(exp.category)] += exp.amount;
+            } else {
+                categories.push(exp.category);
+                amounts.push(exp.amount);
+            }
+        });
+    
+        const ctx1 = document.getElementById('expenseChart').getContext('2d');
+        new Chart(ctx1, {
+            type: 'pie',
+            data: {
+                labels: categories,
+                datasets: [{
+                    label: 'Spending by Category',
+                    data: amounts,
+                    backgroundColor: ['#B48D1B', '#6C757D', '#FF6347', '#27AE60', '#E67E22', '#BDC3C7'],
+                    borderColor: '#fff',
+                    borderWidth: 1
+                }]
+            }
+        });
+
+        // Line Chart for spending trend
+        const ctx2 = document.getElementById('lineChart').getContext('2d');
+        new Chart(ctx2, {
+            type: 'line',
+            data: {
+                labels: ['January', 'February', 'March', 'April', 'May'], // Example months
+                datasets: [{
+                    label: 'Spending Trend',
+                    data: [200, 450, 350, 500, 600], // Example spending data
+                    borderColor: '#FF5733',
+                    backgroundColor: 'rgba(255, 87, 51, 0.2)',
+                    fill: true,
+                    tension: 0.4
+                }]
+            }
+        });
+
+        // Bar Chart for spending by category
+        const ctx3 = document.getElementById('barChart').getContext('2d');
+        new Chart(ctx3, {
+            type: 'bar',
+            data: {
+                labels: categories,
+                datasets: [{
+                    label: 'Spending by Category',
+                    data: amounts,
+                    backgroundColor: ['#B48D1B', '#6C757D', '#FF6347', '#27AE60', '#E67E22', '#BDC3C7'],
+                    borderColor: '#fff',
+                    borderWidth: 1
+                }]
+            }
+        });
+    };
+    </script>
+    <div class="container-fluid">
+        <a class="text-dark" href="index.html" > 
+        <img src="home.jpg" alt="Home Page" class="float-start" style="width:45px;height: 45px;"/><br/> Home Page
+        </a><br/>
+        <pre class="text-success" style="text-align: center;">
+        Thank you for choosing FUNDLY–<br/><span class="text-muted">                   Your partner in financial growth!</span></pre>
+    </div>
+    
+    <div class="container mt-3 bg-success text-white fst-italic " style="text-align: right;">
+        <h6>fundly</h6>
+    </div>
+
+</body>
+</html>

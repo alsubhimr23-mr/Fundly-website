@@ -1,0 +1,212 @@
+<html>
+<head>
+    <title>Home page</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <style>
+        /* Styles for the new marquee banner */
+        .marquee-container {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: #28a745;
+            color: white;
+            padding: 10px 0;
+            overflow: hidden;
+            z-index: 1000;
+        }
+        
+        .marquee-text {
+            display: inline-block;
+            white-space: nowrap;
+            padding-left: 100%;
+            animation: marquee 15s linear infinite;
+        }
+        
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-100%); }
+        }
+        
+        /* Styles for the image gallery */
+        .image-gallery {
+            margin: 30px auto;
+            max-width: 800px;
+            text-align: center;
+        }
+        
+        .gallery-image {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 3px solid #28a745;
+            transition: opacity 0.5s ease-in-out;
+        }
+        
+        /* Style for the new links section */
+        .new-features {
+            background-color: #f8f9fa;
+            padding: 20px;
+            margin: 30px 0;
+            border-radius: 8px;
+            border: 1px solid #dee2e6;
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        <nav class="navbar navbar-expand-sm bg-warning">
+            <ul class="navbar-nav fw-bold">
+              <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+              <li class="nav-item"><a class="nav-link" href="about1.html">About</a></li>
+              <li class="nav-item"><a class="nav-link" href="User Dashboard1.html">Dashboard</a></li>
+              <li class="nav-item"><a class="nav-link" href="Expense_PAGE1.html">Expenses</a></li>
+              <li class="nav-item"><a class="nav-link" href="method and plan1.html">Plans</a></li>
+              <li class="nav-item"><a class="nav-link" href="report1.html">Reports</a></li>
+              <li class="nav-item"><a class="nav-link" href="achievement1.html">Achievements</a></li>
+              <li class="nav-item"><a class="nav-link" href="calculate.html">Calculator</a></li>
+              <li class="nav-item"><a class="nav-link" href="funpage.html">Fun Page</a></li>
+              <li class="nav-item"><a class="nav-link" href="questionnaire.html">Questionnaire</a></li>
+              <li class="nav-item"><a class="nav-link" href="Contact us1.html">Contact us</a></li>
+            </ul>
+        </nav>   
+    </div>
+
+    <img src="PHOTO-4.jpg" alt="" class="img-thumbnail float-start" style="width: 100%;height: 80%;">   
+    <br/><br/>
+
+    <div class="container p-5 my-8 text-success" style="text-align:center;">
+        <h1 style="text-align:center;">Personal budget management and saving goals</h1> <br/>
+    </div>
+
+    <div>
+        <img src="home1.png" style="width: 3in;height: 3in;" class="float-start p-3"/>
+        <p class="fst-italic">
+        We are a comprehensive tool designed to help you take control of your finances. Whether you're a student, young professional, parent, or someone looking to improve financial stability, our platform offers easy-to-use tools to track spending, set realistic savings goals, and make informed financial decisions.</p>
+        <p class="fst-italic">
+        Our website features personalized budgeting advice based on your income and expenses, allowing you to prioritize essential needs and eliminate unnecessary spending. With visual reports and data-driven insights, you can better understand your financial behavior and work towards long-term financial health. From daily expenses to monthly savings plans, we guide you every step of the way to ensure you are prepared for both the expected and the unexpected.</p>
+        <hr/>
+        <p class="fst-italic"> 
+         Take charge of your finances today, optimize your savings, and start your journey towards financial freedom with the Personal Budget Management Website! </p>
+        <br/>
+        <hr/>
+    </div>
+
+    <!-- New Features Section -->
+    <div class="new-features">
+        <h3 class="text-center mb-4">Explore Our New Features</h3>
+        <div class="row text-center">
+            <div class="col-md-4 mb-3">
+                <h5>Budget Questionnaire</h5>
+                <p>Take our quick survey to get personalized budgeting advice</p>
+                <a href="questionnaire.html" class="btn btn-success">Try Now</a>
+            </div>
+            <div class="col-md-4 mb-3">
+                <h5>Savings Calculator</h5>
+                <p>Calculate your potential savings with our interactive tool</p>
+                <a href="calculate.html" class="btn btn-success">Calculate</a>
+            </div>
+            <div class="col-md-4 mb-3">
+                <h5>Budgeting Game</h5>
+                <p>Learn financial skills through our interactive game</p>
+                <a href="funpage.html" class="btn btn-success">Play Now</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Image Gallery -->
+    <div class="image-gallery">
+        <h3 class="text-center mb-4">Financial Success Stories</h3>
+        <img id="currentGalleryImage" class="gallery-image" src="gallery1.jpeg" alt="Financial success">
+    </div>
+
+    <br/><br/><br/><br/><br/><br/>
+    <div class="container">
+        <div class="row">
+            <div class="col">
+                <img src="about.png" style="width: 2.5in;height: 2.5in;"><br/>
+                <a class="text-dark" href="about1.html">About Us</a>
+            </div>
+            <div class="col">
+                <img src="user.png" style="width: 2.5in;height: 2.5in;"><br/>
+                <a class="text-dark" href="User Dashboard1.html"> User Dashboard</a>
+            </div>
+            <div class="col">
+                <img src="expence.png" style="width: 2.5in;height: 2.5in;"><br/>
+                <a class="text-dark" href="Expense_PAGE1.html">Expense Tracker</a>
+            </div>
+            <div class="col">
+                <img src="report.png" style="width: 2.5in;height: 2.5in;"><br/>
+                <a class="text-dark" href="report1.html">Reports & Analytics</a>
+            </div>
+            <div class="col">
+                <img src="achivement.png" style="width: 2.5in;height: 2.5in;"><br/>
+                <a class="text-dark" href="achievement1.html">Achievements</a>
+            </div>
+            <div class="col">
+                <img src="method.png" style="width: 2.5in;height: 2.5in;"><br/>
+                <a class="text-dark" href="method and plan1.html">Methods and Plans</a>
+            </div>
+            <div class="col">
+                <img src="messege.jpg" style="width: 2.5in;height: 2.5in;"><br/>
+                <a class="text-dark" href="Contact us1.html" style="text-align: center;">Contact Us</a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Marquee Banner -->
+    <div class="marquee-container">
+        <div class="marquee-text" id="marqueeText"></div>
+    </div>
+    
+    <div class="container mt-3 bg-success text-white fst-italic" style="text-align: right;">
+        <h6>fundly</h6>
+    </div>
+
+    <script>
+        // Image Gallery Functionality
+        const galleryImages = [
+            { src: "gallery1.jpeg", alt: "Financial success story 1" },
+            { src: "gallery2.jpeg", alt: "Financial success story 2" },
+            { src: "gallery3.jpeg", alt: "Financial success story 3" }
+        ];
+        
+        let currentImageIndex = 0;
+        const galleryImageElement = document.getElementById("currentGalleryImage");
+        
+        function rotateGalleryImage() {
+            currentImageIndex = (currentImageIndex + 1) % galleryImages.length;
+            galleryImageElement.style.opacity = 0;
+            
+            setTimeout(() => {
+                galleryImageElement.src = galleryImages[currentImageIndex].src;
+                galleryImageElement.alt = galleryImages[currentImageIndex].alt;
+                galleryImageElement.style.opacity = 1;
+            }, 500);
+        }
+        
+        // Rotate images every 3 seconds
+        setInterval(rotateGalleryImage, 3000);
+        
+        // Marquee Banner with Date and Time
+        const marqueeTextElement = document.getElementById("marqueeText");
+        
+        function updateMarqueeText() {
+            const now = new Date();
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            const dateString = now.toLocaleDateString('en-US', options);
+            const timeString = now.toLocaleTimeString('en-US');
+            
+            marqueeTextElement.textContent = `Welcome to the Personal Budget Management website! Today is ${dateString}, and the time is ${timeString}`;
+        }
+        
+        // Update banner immediately and then every second
+        updateMarqueeText();
+        setInterval(updateMarqueeText, 1000);
+    </script>
+</body>
+</html>
